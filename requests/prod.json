@@ -4,7 +4,7 @@
   "source_sha": "133ba07c0c239a0c46c203575e6ebcc31183fdc5",
   "build_run_id": "46123742334",
   "image": "ghcr.io/shipmatedev/student-app@sha256:1300dc60c99dcc97de8376a4ddedccacf98a858927b0ef746db2be546f1428cd",
-  "config_revision": "prod-cfg-v1",
+  "config_revision": "prod-cfg-v2",
   "migration_mode": "expand",
   "migration_target_version": 2,
   "migrations_sha256": "d6f656780f8af6ed651d22c4b882e3674986ff6983d9c20c016129c721d30950"
