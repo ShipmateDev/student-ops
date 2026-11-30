@@ -38,3 +38,7 @@ df -h /; df -i /; free -m
 - 禁止手工 `docker run` 迁移镜像连生产库（绕过一次性容器与审计）；
 - 禁止把 `41–44` 之外的退出码人工改写成成功；
 - 禁止在迁移容器残留未清理时重试（会叠加锁与临时对象）。
+
+## 五、已观察到的真实故障形态（生产宿主实测）
+
+- `migrator exited 2` 且容器输出 `ERR_MIGRATION_DB_UNAVAILABLE: config load failed`：宿主 `/etc/student-app/config/<config_revision>.yaml` 权限为 `0400 root:root` 时，容器以 `10001:10001` 运行无法读取只读挂载，配置装载失败并被归类为数据库不可用。该文件按约定应 `0444 root:root`（内容为非敏感配置）。
